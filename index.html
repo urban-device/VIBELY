@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090816">
+<title>VIBELY | Social World</title>
+<style>
+:root{--bg:#090816;--glass:#ffffff0d;--line:#ffffff20;--purple:#a879ff;--pink:#fa62bd;--muted:#aaa5bd}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(ellipse at 10% 0%,#7136bd35,transparent 40%),radial-gradient(ellipse at 100% 70%,#174c8b30,transparent 40%),var(--bg);color:white;font-family:Arial,sans-serif;min-height:100vh;padding-bottom:85px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-radius:20px;box-shadow:0 5px 30px #0003}
+.primary{background:linear-gradient(110deg,#8d5dff,#ed5cc5);border:0;border-radius:13px;padding:12px 17px;font-weight:bold;color:white;box-shadow:0 0 17px #a77aff40}
+.full{width:100%}
+.field{width:100%;padding:13px;margin:7px 0;background:var(--glass);border:1px solid var(--line);border-radius:12px;outline:none}
+.field:focus{border-color:var(--purple)}
+textarea.field{min-height:85px;resize:vertical}
+.label{display:block;font-size:11px;color:var(--muted);margin-top:12px}
+header{height:65px;position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#090816ed;backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+.brand{font-size:24px;font-weight:900;letter-spacing:3px;background:linear-gradient(90deg,var(--purple),var(--pink));background-clip:text;color:transparent}
+main{max-width:650px;margin:auto;padding:14px}
+.page{display:none;animation:fade .25s}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.iconbtn{width:41px;height:41px;border:1px solid var(--line);border-radius:14px;background:var(--glass);font-size:19px}
+.heading,.section{display:flex;justify-content:space-between;align-items:center;margin:12px 3px 18px}
+.heading h2{font-size:22px}
+.muted{color:var(--muted);font-size:12px}
+.avatar{width:43px;height:43px;border-radius:50%;object-fit:cover;cursor:pointer;border:1px solid #a77aff88}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:10px 2px 17px}
+.story{min-width:65px;text-align:center;font-size:11px;color:var(--muted);cursor:pointer}
+.ring{width:62px;height:62px;padding:3px;margin:0 auto 7px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--pink),#57caff)}
+.ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--bg)}
+.add-ring{display:grid;place-items:center;font-size:26px}
+.composer{display:flex;gap:11px;align-items:center;padding:13px}
+.composer input{flex:1;min-width:0;background:none;border:0;outline:0}
+.post{overflow:hidden;margin-top:15px}
+.posthead{display:flex;align-items:center;gap:10px;padding:14px}
+.postuser{flex:1}
+.postuser b{font-size:13px;cursor:pointer}
+.postuser p{font-size:10px;color:var(--muted);margin-top:4px}
+.posttext{padding:0 14px 13px;font-size:13px;line-height:1.6;white-space:pre-wrap}
+.postmedia{width:100%;max-height:480px;object-fit:cover;display:block}
+.postactions{display:flex;justify-content:space-around;padding:13px 4px}
+.postactions button{border:0;background:none;color:#bdb7d1;font-size:12px}
+.liked{color:#ff478b!important}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:100;display:flex;justify-content:space-around;align-items:center;padding:11px 4px max(14px,env(safe-area-inset-bottom));background:#090816ed;backdrop-filter:blur(22px);border-top:1px solid var(--line)}
+.nav{background:none;border:0;color:#9290a8;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:21px;min-width:48px}
+.nav small{font-size:9px}
+.nav.active{color:#bb92ff;text-shadow:0 0 13px #a77aff}
+.profile-cover{height:110px;border-radius:20px 20px 0 0;background:linear-gradient(120deg,#6736bd,#dd56a7,#246ca5)}
+.profilebox{padding:0 16px 18px;border-radius:0 0 20px 20px}
+.profile-pic{width:88px;height:88px;border-radius:50%;object-fit:cover;border:4px solid #0b0918;margin-top:-43px;position:relative;box-shadow:0 0 20px #a77aff99}
+.profile-name{font-size:21px;font-weight:bold;margin:10px 0}
+.profile-bio{font-size:12px;color:#c6bfd9;line-height:1.6;margin-top:8px;white-space:pre-wrap}
+.stats{display:flex;justify-content:space-around;text-align:center;padding:18px 0;border-top:1px solid var(--line);margin-top:16px}
+.stats b{display:block;font-size:19px}
+.stats small{color:var(--muted);font-size:10px}
+.profile-tabs{display:flex;margin-top:12px;border-bottom:1px solid var(--line)}
+.profile-tabs button{flex:1;background:none;border:0;padding:14px 5px;color:var(--muted);font-weight:bold;font-size:13px}
+.profile-tabs button.selected{color:#c49bff;border-bottom:2px solid #b68bff}
+.profile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:8px}
+.grid-item{position:relative;aspect-ratio:1;overflow:hidden;background:#1a1730;cursor:pointer}
+.grid-item img,.grid-item video{width:100%;height:100%;object-fit:cover}
+.grid-views{position:absolute;bottom:5px;left:6px;font-size:10px;background:#0009;padding:4px 7px;border-radius:8px}
+.panel{padding:17px}
+.searchbar{display:flex;align-items:center;gap:10px;padding:13px;margin-bottom:17px}
+.searchbar input{flex:1;min-width:0;background:none;border:0;outline:0}
+.chatitem{display:flex;align-items:center;gap:12px;padding:14px;border-bottom:1px solid var(--line);cursor:pointer}
+.chatinfo{flex:1}
+.chatinfo b{font-size:13px}
+.chatinfo p{font-size:11px;color:var(--muted);margin-top:5px}
+.chatwindow{height:65vh;display:flex;flex-direction:column}
+.chatmessages{flex:1;overflow-y:auto;padding:12px}
+.bubble{max-width:80%;padding:11px 13px;border-radius:15px;margin:9px 0;font-size:13px;background:#29243f;overflow-wrap:anywhere}
+.bubble.mine{margin-left:auto;background:linear-gradient(120deg,#7958cb,#a35ac1)}
+.chatinput{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.chatinput input{flex:1;min-width:0;background:var(--glass);border:0;border-radius:12px;padding:12px;outline:0}
+.create-options{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.create-option{border:1px solid var(--line);border-radius:18px;padding:20px 5px;background:#ffffff09;text-align:center}
+.create-icon{width:53px;height:53px;display:grid;place-items:center;margin:0 auto 12px;border-radius:17px;background:linear-gradient(135deg,#9865ff55,#ff65c955);font-size:25px}
+.create-option b{font-size:12px}
+.uploadbox{display:block;text-align:center;padding:25px 10px;border:1px dashed #a879ff88;border-radius:16px;margin:14px 0;color:#c3a1ff;font-size:13px}
+.preview{width:100%;max-height:300px;object-fit:contain;border-radius:12px;margin:8px 0}
+.empty{text-align:center;padding:35px 10px;color:var(--muted);font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:400;align-items:flex-end;justify-content:center}
+.modal.show{display:flex}
+.sheet{width:100%;max-width:600px;max-height:85dvh;background:#171525;border:1px solid #ffffff18;border-radius:25px 25px 0 0;padding:17px;display:flex;flex-direction:column}
+.handle{width:40px;height:4px;background:#777;border-radius:10px;margin:0 auto 18px}
+.sheet-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.close{border:0;background:var(--glass);width:34px;height:34px;border-radius:10px;font-size:20px}
+.comment-list{overflow-y:auto;flex:1;min-height:100px}
+.comment-row{display:flex;gap:10px;margin:14px 0;align-items:flex-start}
+.comment-row img{width:35px;height:35px;border-radius:50%;object-fit:cover}
+.comment-body{font-size:12px;line-height:1.5;flex:1;overflow-wrap:anywhere}
+.comment-input-row{display:flex;gap:8px;padding-top:13px;border-top:1px solid #ffffff20}
+.comment-input-row input{flex:1;min-width:0;border:1px solid #ffffff20;background:#ffffff0c;border-radius:25px;padding:12px 15px;outline:none}
+.comment-input-row button{border:0;background:none;color:#bd9aff;font-weight:bold}
+.share-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px 8px;padding:12px 0;overflow:auto}
+.share-friend{text-align:center;cursor:pointer}
+.share-friend img{width:57px;height:57px;border-radius:50%;object-fit:cover;border:2px solid var(--purple)}
+.share-friend span{display:block;font-size:10px;margin-top:6px}
+.share-save{width:100%;padding:15px;display:flex;align-items:center;gap:14px;text-align:left;border:1px solid #ffffff20;border-radius:15px;background:#ffffff0b;margin:12px 0}
+.reel-screen{height:calc(100dvh - 155px);min-height:480px;position:relative;background:#080710;border-radius:18px;overflow:hidden;margin-bottom:12px}
+.reel-screen video{width:100%;height:100%;object-fit:cover}
+.reel-gradient{position:absolute;inset:0;background:linear-gradient(transparent 45%,#000b);pointer-events:none}
+.reel-details{position:absolute;bottom:25px;left:15px;right:75px}
+.reel-details p{font-size:13px;margin-top:9px}
+.reel-user{display:flex;align-items:center;gap:8px;font-size:13px}
+.reel-user img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid white}
+.reel-actions{position:absolute;right:12px;bottom:90px;display:flex;flex-direction:column;gap:18px;align-items:center}
+.reel-action{display:flex;flex-direction:column;align-items:center;gap:4px}
+.reel-action button{width:45px;height:45px;border-radius:50%;background:#ffffff22;border:1px solid #ffffff40;font-size:23px}
+.reel-action small{font-size:10px}
+.reel-big-heart{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.2);font-size:100px;color:#ff4385;opacity:0;pointer-events:none}
+.reel-big-heart.animate{animation:heart .7s ease forwards}
+@keyframes heart{30%{opacity:1;transform:translate(-50%,-50%) scale(1.2)}100%{opacity:0;transform:translate(-50%,-50%) scale(.8)}}
+.auth-wrap{max-width:420px;margin:35px auto}
+.auth-wrap .glass{padding:22px}
+.auth-tabs{display:flex;gap:10px;margin-bottom:20px}
+.auth-tabs button{flex:1;padding:12px;border:1px solid var(--line);background:var(--glass);border-radius:12px}
+.auth-tabs button.selected{background:#9865ff44;border-color:var(--purple)}
+#toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#33244a;padding:12px 18px;border-radius:25px;z-index:800;font-size:12px;display:none;white-space:nowrap;max-width:90vw}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header id="mainHeader" hidden>
+ <div class="brand">VIBELY ✦</div>
+ <div style="display:flex;gap:9px">
+  <button class="iconbtn" id="searchNav">⌕</button>
+  <button class="iconbtn" id="logoutBtn">↪</button>
+ </div>
+</header>
+<main>
+<section class="page active" id="authPage">
+ <div class="auth-wrap">
+  <div style="text-align:center;margin:25px 0">
+   <div class="brand" style="font-size:36px">VIBELY ✦</div>
+   <p class="muted" style="margin-top:10px">YOUR SOCIAL WORLD</p>
+  </div>
+  <div class="glass">
+   <div class="auth-tabs"><button id="loginTab" class="selected">Login</button><button id="signupTab">Sign Up</button></div>
+   <h2 id="authTitle">Welcome Back 👋</h2>
+   <p class="muted" style="margin:8px 0 15px">Connect with your world.</p>
+   <div id="signupFields" hidden><label class="label">Your Name</label><input id="authName" class="field" placeholder="Full name" maxlength="50"></div>
+   <label class="label">Email</label><input id="authEmail" class="field" type="email" placeholder="Email address">
+   <label class="label">Password</label><input id="authPassword" class="field" type="password" placeholder="Password">
+   <button class="primary full" id="authSubmit" style="margin-top:15px">Login</button>
+   <button id="resetPassword" style="background:none;border:0;color:#bd9aff;margin-top:15px;font-size:12px">Forgot password?</button>
+   <p id="authError" style="color:#ff91b2;font-size:12px;margin-top:12px"></p>
+  </div>
+ </div>
+</section>
+<section class="page" id="home">
+ <div class="heading"><div><h2>Welcome back 👋</h2><p class="muted">Connect with your world.</p></div></div>
+ <div class="section"><b>Stories ✨</b><span class="muted">Your moments</span></div>
+ <div class="stories" id="stories"></div>
+ <div class="composer glass"><img class="avatar" id="homeAvatar"><input id="quickPost" placeholder="What's on your mind?"><button class="primary" id="quickCreate">＋</button></div>
+ <div class="section"><b>Community Feed</b><span class="muted">Latest</span></div>
+ <div id="feed"></div>
+</section>
+<section class="page" id="search">
+ <div class="heading"><h2>Discover 🌍</h2></div>
+ <div class="searchbar glass">⌕ <input id="searchInput" placeholder="Search people..."></div>
+ <div id="peopleResults"></div>
+</section>
+<section class="page" id="create">
+ <div class="heading"><h2>Create ✨</h2></div>
+ <div class="glass panel">
+  <h3>Share your moments</h3>
+  <div class="create-options">
+   <button class="create-option" data-type="image"><div class="create-icon">📸</div><b>Post</b></button>
+   <button class="create-option" data-type="video"><div class="create-icon">🎬</div><b>Reel</b></button>
+   <button class="create-option" data-type="story"><div class="create-icon">⭕</div><b>Story</b></button>
+  </div>
+  <div id="uploadArea" hidden style="margin-top:20px">
+   <div class="section"><b id="uploadTitle">Create Post</b><button class="close" id="cancelUpload">×</button></div>
+   <label class="uploadbox">＋<br><b>Choose from Gallery</b><input id="mediaInput" type="file" accept="image/*" hidden></label>
+   <div id="previewArea"></div>
+   <textarea id="caption" class="field" placeholder="Write a caption..."></textarea>
+   <div id="uploadProgress" class="muted"></div>
+   <button class="primary full" id="publishBtn">Share Now 🚀</button>
+  </div>
+ </div>
+</section>
+<section class="page" id="profile">
+ <div class="heading"><h2>My Profile</h2><button class="primary" id="editProfileBtn">✎ Edit</button></div>
+ <div class="profile-cover"></div>
+ <div class="glass profilebox">
+  <img id="myAvatar" class="profile-pic">
+  <div class="profile-name" id="myName"></div>
+  <p class="muted" id="myUsername"></p><p class="profile-bio" id="myBio"></p>
+  <div class="stats"><div><b id="myPostCount">0</b><small>Posts</small></div><div><b id="myFollowers">0</b><small>Followers</small></div><div><b id="myFollowing">0</b><small>Following</small></div></div>
+  <div id="myAbout" class="muted"></div>
+ </div>
+ <div class="profile-tabs"><button id="photosTab" class="selected">▦ Photos</button><button id="reelsTab">▶ Reels</button></div>
+ <div id="profileContent"></div>
+</section>
+<section class="page" id="editProfile">
+ <div class="heading"><button class="iconbtn" id="backProfile">←</button><h2>Edit Profile</h2></div>
+ <div class="glass panel">
+  <div style="text-align:center;margin-bottom:20px"><img id="editAvatarPreview" class="profile-pic" style="margin:0 auto"><label class="primary" style="display:inline-block;margin-top:12px">Change Photo<input type="file" id="avatarInput" accept="image/*" hidden></label></div>
+  <label class="label">Full Name</label><input id="editName" class="field" maxlength="50">
+  <label class="label">Username</label><input id="editUsername" class="field" maxlength="30">
+  <label class="label">Bio</label><textarea id="editBio" class="field" maxlength="300"></textarea>
+  <label class="label">Email Address</label><input id="editEmail" class="field" type="email">
+  <label class="label">Phone Number</label><input id="editPhone" class="field" type="tel">
+  <label class="label">Age</label><input id="editAge" class="field" type="number" min="13" max="120">
+  <label class="label">About Me</label><textarea id="editAbout" class="field" maxlength="1000"></textarea>
+  <button class="primary full" id="saveProfile" style="margin-top:15px">Save Changes ✓</button>
+ </div>
+</section>
+<section class="page" id="publicProfile">
+ <div class="heading"><button class="iconbtn" id="backSearch">←</button><h2>Profile</h2></div>
+ <div class="profile-cover"></div>
+ <div class="glass profilebox">
+  <img id="publicAvatar" class="profile-pic"><div class="profile-name" id="publicName"></div>
+  <p class="muted" id="publicUsername"></p><p class="profile-bio" id="publicBio"></p>
+  <div class="stats"><div><b id="publicPosts">0</b><small>Posts</small></div><div><b id="publicFollowers">0</b><small>Followers</small></div><div><b id="publicFollowing">0</b><small>Following</small></div></div>
+  <button class="primary full" id="followBtn">＋ Follow</button><button class="iconbtn full" id="messageBtn" style="margin-top:9px">✉ Message</button>
+ </div>
+ <div class="profile-tabs"><button id="publicPhotosTab" class="selected">▦ Photos</button><button id="publicReelsTab">▶ Reels</button></div>
+ <div id="publicContent"></div>
+</section>
+<section class="page" id="reels">
+ <div class="heading"><h2>Reels 🎬</h2><button class="primary" id="newReel">＋</button></div>
+ <div id="allReels"></div>
+</section>
+<section class="page" id="chat"><div class="heading"><h2>Messages 💬</h2></div><div class="glass" id="chatList"></div></section>
+<section class="page" id="chatWindow">
+ <div class="heading"><button class="iconbtn" id="backChat">←</button><b id="chatTitle">Chat</b></div>
+ <div class="glass chatwindow"><div id="chatMessages" class="chatmessages"></div><div class="chatinput"><input id="messageInput" placeholder="Write a message..."><button class="primary" id="sendMessage">➤</button></div></div>
+</section>
+</main>
+<nav class="bottom" id="bottomNav" hidden>
+ <button class="nav active" data-page="home">⌂<small>Home</small></button>
+ <button class="nav" data-page="create">＋<small>Create</small></button>
+ <button class="nav" data-page="reels">▣<small>Reels</small></button>
+ <button class="nav" data-page="chat">✉<small>Chat</small></button>
+ <button class="nav" data-page="profile">◉<small>Profile</small></button>
+</nav>
+<div class="modal" id="commentModal"><div class="sheet" style="height:65dvh"><div class="handle"></div><div class="sheet-title"><b>Comments</b><button class="close" data-close="commentModal">×</button></div><div class="comment-list" id="commentList"></div><div class="comment-input-row"><input id="commentInput" placeholder="Add a comment..."><button id="sendComment">Post</button></div></div></div>
+<div class="modal" id="shareModal"><div class="sheet"><div class="handle"></div><div class="sheet-title"><b>Share Reel</b><button class="close" data-close="shareModal">×</button></div><div class="searchbar glass"><input id="shareSearch" placeholder="Search friends..."></div><div class="share-grid" id="shareFriends"></div><button class="share-save" id="saveReel">🔖 <b>Save Reel</b></button><button class="primary full" id="externalShare">↗ External Share</button></div></div>
+<div id="toast"></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,sendPasswordResetEmail,updateProfile as updateAuthProfile,updateEmail} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import {getFirestore,doc,setDoc,getDoc,updateDoc,collection,addDoc,query,orderBy,limit,onSnapshot,serverTimestamp,arrayUnion,arrayRemove,increment,runTransaction} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+import {getStorage,ref,uploadBytesResumable,getDownloadURL} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-storage.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyCg77R2JFuDr1tR6Knam_-3Y85wQrUkjr4",
+ authDomain:"vibely-2d188.firebaseapp.com",
+ databaseURL:"https://vibely-2d188-default-rtdb.firebaseio.com",
+ projectId:"vibely-2d188",
+ storageBucket:"vibely-2d188.firebasestorage.app",
+ messagingSenderId:"600095306022",
+ appId:"1:600095306022:web:c7e2b0c30468faf77ad1e7",
+ measurementId:"G-LF0NJCH4MV"
+};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app);
+const $=id=>document.getElementById(id);
+const fallbackAvatar="https://i.pravatar.cc/150?img=12";
+let currentUser=null,myProfile={},publicUser=null,postCache=[],reelCache=[],userCache=[],storyCache=[];
+let currentType="image",selectedFile=null,activeChat=null,activeReel=null,profileTab="photos",publicTab="photos";
+let unsubs=[],chatUnsub=null,commentUnsub=null,reelObserver=null;
+const viewed=new Set();
+function toast(s){$("toast").textContent=s;$("toast").style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$("toast").style.display="none",2600)}
+function errText(e){const m={"auth/email-already-in-use":"এই Email দিয়ে Account আছে","auth/invalid-email":"Email সঠিক নয়","auth/weak-password":"Password কমপক্ষে 6 অক্ষরের হতে হবে","auth/invalid-credential":"Email অথবা Password ভুল","auth/user-not-found":"Account পাওয়া যায়নি","auth/network-request-failed":"Internet সংযোগ পরীক্ষা করো"};return m[e.code]||e.message||"সমস্যা হয়েছে"}
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function userName(p){return p.name||"VIBELY User"}
+function userAvatar(p){return p.photoURL||fallbackAvatar}
+function chatId(a,b){return[a,b].sort().join("_")}
+function userDoc(uid){return userCache.find(u=>u.id===uid)}
+function cleanListeners(){unsubs.forEach(fn=>fn());unsubs=[];if(chatUnsub)chatUnsub();chatUnsub=null;if(commentUnsub)commentUnsub();commentUnsub=null;if(reelObserver)reelObserver.disconnect();reelObserver=null}
+function go(id){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));$(id).classList.add("active");document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.page===id));$("mainHeader").hidden=false;$("bottomNav").hidden=false;if(id==="profile")renderProfile();if(id==="chat")renderChats();if(id==="reels")renderReels();window.scrollTo(0,0)}
+function openAuth(){$("mainHeader").hidden=true;$("bottomNav").hidden=true;document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));$("authPage").classList.add("active")}
+function listen(path,callback){const stop=onSnapshot(path,callback,e=>toast(errText(e)));unsubs.push(stop);return stop}
+let authMode="login";
+function setAuthMode(mode){authMode=mode;$("loginTab").classList.toggle("selected",mode==="login");$("signupTab").classList.toggle("selected",mode==="signup");$("signupFields").hidden=mode!=="signup";$("authTitle").textContent=mode==="login"?"Welcome Back 👋":"Create Account ✨";$("authSubmit").textContent=mode==="login"?"Login":"Create Account";$("resetPassword").hidden=mode!=="login";$("authError").textContent=""}
+$("loginTab").onclick=()=>setAuthMode("login");$("signupTab").onclick=()=>setAuthMode("signup");
+$("authSubmit").onclick=async()=>{
+ const email=$("authEmail").value.trim(),password=$("authPassword").value;$("authError").textContent="";
+ if(!email||!password)return $("authError").textContent="Email ও Password দাও";
+ $("authSubmit").disabled=true;
+ try{
+  if(authMode==="signup"){
+   const name=$("authName").value.trim();if(!name)throw Error("তোমার নাম লিখো");
+   const cred=await createUserWithEmailAndPassword(auth,email,password);
+   await updateAuthProfile(cred.user,{displayName:name});
+   await setDoc(doc(db,"users",cred.user.uid),{uid:cred.user.uid,name,username:name.toLowerCase().replace(/\s/g,""),email,bio:"Welcome to VIBELY ✨",phone:"",age:"",about:"",photoURL:"",followers:[],following:[],createdAt:serverTimestamp()});
+  }else await signInWithEmailAndPassword(auth,email,password);
+ }catch(e){$("authError").textContent=errText(e)}finally{$("authSubmit").disabled=false}
+};
+$("resetPassword").onclick=async()=>{const email=$("authEmail").value.trim();if(!email)return toast("আগে Email দাও");try{await sendPasswordResetEmail(auth,email);toast("Reset email পাঠানো হয়েছে")}catch(e){toast(errText(e))}};
+$("logoutBtn").onclick=async()=>{if(confirm("Logout করতে চাও?"))await signOut(auth)};
+onAuthStateChanged(auth,async user=>{
+ cleanListeners();currentUser=user;
+ if(!user){openAuth();return}
+ try{
+  const r=doc(db,"users",user.uid),s=await getDoc(r);
+  if(!s.exists())await setDoc(r,{uid:user.uid,name:user.displayName||"VIBELY User",username:(user.displayName||"user").toLowerCase().replace(/\s/g,""),email:user.email||"",bio:"",about:"",phone:"",age:"",photoURL:"",followers:[],following:[],createdAt:serverTimestamp()});
+  myProfile=(await getDoc(r)).data();startListeners();go("home");
+ }catch(e){toast(errText(e));openAuth()}
+});
+function startListeners(){
+ listen(query(collection(db,"posts"),orderBy("createdAt","desc"),limit(50)),s=>{postCache=s.docs.map(d=>({id:d.id,...d.data()}));renderFeed();renderProfile()});
+ listen(query(collection(db,"reels"),orderBy("createdAt","desc"),limit(50)),s=>{reelCache=s.docs.map(d=>({id:d.id,...d.data()}));if($("reels").classList.contains("active"))renderReels();renderProfile()});
+ listen(query(collection(db,"users"),limit(100)),s=>{userCache=s.docs.map(d=>({id:d.id,...d.data()}));renderSearch();renderStories();renderChats();if(publicUser){publicUser=userDoc(publicUser.id)||publicUser;renderPublicProfile()}});
+ listen(query(collection(db,"stories"),orderBy("createdAt","desc"),limit(40)),s=>{storyCache=s.docs.map(d=>({id:d.id,...d.data()}));renderStories()});
+ listen(doc(db,"users",currentUser.uid),s=>{if(s.exists()){myProfile=s.data();renderProfile()}});
+}
+function postHTML(p){const liked=(p.likes||[]).includes(currentUser.uid);return `<article class="glass post"><div class="posthead"><img class="avatar" src="${esc(p.photoURL||fallbackAvatar)}" data-user="${p.uid}"><div class="postuser"><b data-user="${p.uid}">${esc(p.name)}</b><p>VIBELY · Public</p></div></div><div class="posttext">${esc(p.text||"")}</div><img class="postmedia" src="${esc(p.mediaURL)}" loading="lazy"><div class="postactions"><button class="${liked?"liked":""}" data-likepost="${p.id}">${liked?"♥":"♡"} ${(p.likes||[]).length}</button><button data-comments="${p.id}">▢ Comment</button><button data-sharepost="${p.id}">↗ Share</button></div></article>`}
+function renderFeed(){$("feed").innerHTML=postCache.map(postHTML).join("")||'<div class="empty">No posts yet. Share your first photo ✨</div>'}
+$("feed").addEventListener("click",e=>{const u=e.target.closest("[data-user]");if(u)return openUser(u.dataset.user);const l=e.target.closest("[data-likepost]");if(l)return togglePostLike(l.dataset.likepost);const c=e.target.closest("[data-comments]");if(c)return openComments(c.dataset.comments,"posts");const s=e.target.closest("[data-sharepost]");if(s)return sharePost(s.dataset.sharepost)});
+async function togglePostLike(id){try{const r=doc(db,"posts",id);await runTransaction(db,async tx=>{const s=await tx.get(r);if(!s.exists())return;const likes=s.data().likes||[];tx.update(r,{likes:likes.includes(currentUser.uid)?arrayRemove(currentUser.uid):arrayUnion(currentUser.uid)})})}catch(e){toast(errText(e))}}
+async function sharePost(id){const p=postCache.find(x=>x.id===id);if(!p)return;if(navigator.share){try{await navigator.share({title:"VIBELY",text:p.text||"VIBELY Post",url:p.mediaURL})}catch{}}else toast("Share unavailable")}
+function renderProfile(){if(!currentUser)return;$("myAvatar").src=userAvatar(myProfile);$("homeAvatar").src=userAvatar(myProfile);$("myName").textContent=userName(myProfile);$("myUsername").textContent="@"+(myProfile.username||"user");$("myBio").textContent=myProfile.bio||"";$("myPostCount").textContent=postCache.filter(p=>p.uid===currentUser.uid).length+reelCache.filter(r=>r.uid===currentUser.uid).length;$("myFollowers").textContent=(myProfile.followers||[]).length;$("myFollowing").textContent=(myProfile.following||[]).length;$("myAbout").textContent=[myProfile.about,myProfile.age?"Age: "+myProfile.age:"",myProfile.phone?"Phone: "+myProfile.phone:""].filter(Boolean).join(" · ");renderProfileGrid()}
+function gridHTML(arr,type){if(!arr.length)return `<div class="empty">${type==="photos"?"📸 No photos yet":"🎬 No Reels yet"}</div>`;return `<div class="profile-grid">${arr.map(x=>`<div class="grid-item" data-grid="${x.id}" data-kind="${type}">${type==="photos"?`<img src="${esc(x.mediaURL)}" loading="lazy">`:`<video src="${esc(x.mediaURL)}" muted preload="metadata"></video><span class="grid-views">▶ ${Number(x.views||0).toLocaleString()} views</span>`}</div>`).join("")}</div>`}
+function renderProfileGrid(){const arr=profileTab==="photos"?postCache.filter(p=>p.uid===currentUser.uid):reelCache.filter(r=>r.uid===currentUser.uid);$("photosTab").classList.toggle("selected",profileTab==="photos");$("reelsTab").classList.toggle("selected",profileTab==="reels");$("profileContent").innerHTML=gridHTML(arr,profileTab)}
+$("photosTab").onclick=()=>{profileTab="photos";renderProfileGrid()};$("reelsTab").onclick=()=>{profileTab="reels";renderProfileGrid()};
+function openPhoto(url){const w=document.createElement("div");w.style.cssText="position:fixed;inset:0;background:#000e;z-index:999;display:grid;place-items:center";const img=document.createElement("img");img.src=url;img.style.cssText="max-width:100%;max-height:90%;object-fit:contain";w.appendChild(img);w.onclick=()=>w.remove();document.body.appendChild(w)}
+$("profileContent").onclick=e=>{const item=e.target.closest("[data-grid]");if(!item)return;if(item.dataset.kind==="reels"){go("reels");setTimeout(()=>document.querySelector(`[data-reel="${item.dataset.grid}"]`)?.scrollIntoView(),100)}else{const p=postCache.find(x=>x.id===item.dataset.grid);if(p)openPhoto(p.mediaURL)}};
+function openEdit(){$("editName").value=myProfile.name||"";$("editUsername").value=myProfile.username||"";$("editBio").value=myProfile.bio||"";$("editEmail").value=myProfile.email||currentUser.email||"";$("editPhone").value=myProfile.phone||"";$("editAge").value=myProfile.age||"";$("editAbout").value=myProfile.about||"";$("editAvatarPreview").src=userAvatar(myProfile);go("editProfile")}
+$("editProfileBtn").onclick=openEdit;$("backProfile").onclick=()=>go("profile");
+async function uploadFile(file,path,maxMB,allowed){
+ if(!allowed(file.type)||file.size>maxMB*1024*1024)throw Error("ফাইলের ধরন বা সাইজ সঠিক নয়");
+ const task=uploadBytesResumable(ref(storage,path),file);
+ return new Promise((resolve,reject)=>{task.on("state_changed",s=>{$("uploadProgress").textContent="Uploading "+Math.round(s.bytesTransferred/s.totalBytes*100)+"%"},reject,async()=>{try{resolve(await getDownloadURL(task.snapshot.ref))}catch(e){reject(e)}})});
+}
+$("avatarInput").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const url=await uploadFile(f,`avatars/${currentUser.uid}/${Date.now()}.jpg`,5,t=>t.startsWith("image/"));$("editAvatarPreview").src=url;$("editAvatarPreview").dataset.newurl=url}catch(e){toast(errText(e))}};
+$("saveProfile").onclick=async()=>{
+ const name=$("editName").value.trim(),email=$("editEmail").value.trim(),age=$("editAge").value.trim();if(!name||!email)return toast("Name ও Email প্রয়োজন");if(age&&(Number(age)<13||Number(age)>120))return toast("Age সঠিক নয়");
+ const btn=$("saveProfile");btn.disabled=true;
+ try{
+  if(email!==currentUser.email)await updateEmail(currentUser,email);
+  const photoURL=$("editAvatarPreview").dataset.newurl||myProfile.photoURL||"";
+  await updateAuthProfile(currentUser,{displayName:name,photoURL});
+  await updateDoc(doc(db,"users",currentUser.uid),{name,username:$("editUsername").value.trim().replace(/^@/,""),bio:$("editBio").value.trim(),email,phone:$("editPhone").value.trim(),age,about:$("editAbout").value.trim(),photoURL,updatedAt:serverTimestamp()});
+  $("editAvatarPreview").dataset.newurl="";toast("Profile updated ✨");go("profile");
+ }catch(e){toast(errText(e));if(e.code==="auth/requires-recent-login")toast("Email পরিবর্তনের আগে আবার Login করো")}finally{btn.disabled=false}
+};
+function openUser(uid){if(uid===currentUser.uid)return go("profile");publicUser=userDoc(uid);if(!publicUser)return toast("User পাওয়া যায়নি");publicTab="photos";renderPublicProfile();go("publicProfile")}
+function renderPublicProfile(){if(!publicUser)return;const u=publicUser;$("publicAvatar").src=userAvatar(u);$("publicName").textContent=userName(u);$("publicUsername").textContent="@"+(u.username||"user");$("publicBio").textContent=u.bio||"";$("publicPosts").textContent=postCache.filter(p=>p.uid===u.id).length+reelCache.filter(r=>r.uid===u.id).length;$("publicFollowers").textContent=(u.followers||[]).length;$("publicFollowing").textContent=(u.following||[]).length;$("followBtn").textContent=(u.followers||[]).includes(currentUser.uid)?"✓ Following":"＋ Follow";renderPublicGrid()}
+function renderPublicGrid(){if(!publicUser)return;const arr=publicTab==="photos"?postCache.filter(p=>p.uid===publicUser.id):reelCache.filter(r=>r.uid===publicUser.id);$("publicPhotosTab").classList.toggle("selected",publicTab==="photos");$("publicReelsTab").classList.toggle("selected",publicTab==="reels");$("publicContent").innerHTML=gridHTML(arr,publicTab)}
+$("publicPhotosTab").onclick=()=>{publicTab="photos";renderPublicGrid()};$("publicReelsTab").onclick=()=>{publicTab="reels";renderPublicGrid()};
+$("publicContent").onclick=e=>{const item=e.target.closest("[data-grid]");if(!item)return;if(item.dataset.kind==="reels"){go("reels");setTimeout(()=>document.querySelector(`[data-reel="${item.dataset.grid}"]`)?.scrollIntoView(),100)}else{const p=postCache.find(x=>x.id===item.dataset.grid);if(p)openPhoto(p.mediaURL)}};
+$("backSearch").onclick=()=>go("search");
+$("followBtn").onclick=async()=>{if(!publicUser)return;const target=doc(db,"users",publicUser.id),me=doc(db,"users",currentUser.uid);try{await runTransaction(db,async tx=>{const a=await tx.get(target),b=await tx.get(me);if(!a.exists()||!b.exists())throw Error("User not found");const followers=a.data().followers||[],following=b.data().following||[];if(followers.includes(currentUser.uid)){tx.update(target,{followers:arrayRemove(currentUser.uid)});tx.update(me,{following:arrayRemove(publicUser.id)})}else{tx.update(target,{followers:arrayUnion(currentUser.uid)});tx.update(me,{following:arrayUnion(publicUser.id)})}})}catch(e){toast(errText(e))}};
+$("messageBtn").onclick=()=>openChat(publicUser);
+function renderSearch(){if(!currentUser)return;const q=$("searchInput").value.toLowerCase();const arr=userCache.filter(u=>u.id!==currentUser.uid&&(u.name||"").toLowerCase().includes(q)||(u.username||"").toLowerCase().includes(q));$("peopleResults").innerHTML=arr.map(u=>`<div class="chatitem" data-openuser="${u.id}"><img class="avatar" src="${esc(userAvatar(u))}"><div class="chatinfo"><b>${esc(userName(u))}</b><p>@${esc(u.username||"user")}</p></div>›</div>`).join("")||'<div class="empty">No users found</div>'}
+$("searchInput").oninput=renderSearch;$("peopleResults").onclick=e=>{const u=e.target.closest("[data-openuser]");if(u)openUser(u.dataset.openuser)};$("searchNav").onclick=()=>go("search");
+function setType(type){currentType=type;selectedFile=null;$("uploadArea").hidden=false;$("uploadTitle").textContent=type==="image"?"Create Photo Post":type==="video"?"Create Reel":"Create Story";$("mediaInput").accept=type==="image"?"image/*":type==="video"?"video/*":"image/*,video/*";$("mediaInput").value="";$("previewArea").innerHTML="";$("caption").value="";$("uploadProgress").textContent="";$("uploadArea").scrollIntoView({behavior:"smooth"})}
+document.querySelectorAll("[data-type]").forEach(b=>b.onclick=()=>setType(b.dataset.type));
+$("cancelUpload").onclick=()=>{$("uploadArea").hidden=true;selectedFile=null};
+$("mediaInput").onchange=e=>{const f=e.target.files[0];if(!f)return;if(currentType==="image"&&!f.type.startsWith("image/"))return toast("Image নির্বাচন করো");if(currentType==="video"&&!f.type.startsWith("video/"))return toast("Video নির্বাচন করো");const max=f.type.startsWith("video/")?100:10;if(f.size>max*1024*1024)return toast(`File ${max}MB-এর কম হতে হবে`);selectedFile=f;const url=URL.createObjectURL(f);$("previewArea").innerHTML=f.type.startsWith("video/")?`<video class="preview" controls src="${url}"></video>`:`<img class="preview" src="${url}">`};
+$("publishBtn").onclick=async()=>{
+ if(!selectedFile)return toast("Gallery থেকে Media নির্বাচন করো");
+ const btn=$("publishBtn");btn.disabled=true;
+ try{
+  const f=selectedFile,folder=currentType==="video"?"reels":currentType==="story"?"stories":"posts",safeName=f.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const url=await uploadFile(f,`${folder}/${currentUser.uid}/${Date.now()}_${safeName}`,folder==="reels"?100:folder==="stories"?100:10,t=>folder==="reels"?t.startsWith("video/"):folder==="posts"?t.startsWith("image/"):/^(image|video)\//.test(t));
+  const data={uid:currentUser.uid,name:userName(myProfile),photoURL:userAvatar(myProfile),text:$("caption").value.trim(),mediaURL:url,createdAt:serverTimestamp()};
+  if(currentType==="video")await addDoc(collection(db,"reels"),{...data,likes:[],views:0});
+  else if(currentType==="image")await addDoc(collection(db,"posts"),{...data,likes:[]});
+  else await addDoc(collection(db,"stories"),{...data,expiresAt:Date.now()+86400000});
+  selectedFile=null;$("caption").value="";$("previewArea").innerHTML="";$("uploadArea").hidden=true;toast("Published successfully ✨");go(currentType==="video"?"reels":"home");
+ }catch(e){toast(errText(e))}finally{btn.disabled=false}
+};
+$("quickCreate").onclick=()=>{go("create");setType("image")};$("newReel").onclick=()=>{go("create");setType("video")};
+function renderStories(){if(!currentUser)return;const box=$("stories");box.innerHTML=`<div class="story" id="addStory"><div class="ring add-ring">+</div>Your story</div>`;storyCache.filter(s=>s.expiresAt>Date.now()).forEach(s=>{const item=document.createElement("div");item.className="story";const ring=document.createElement("div");ring.className="ring";const img=document.createElement("img");img.src=s.photoURL||fallbackAvatar;ring.appendChild(img);const name=document.createElement("span");name.textContent=s.name||"User";item.append(ring,name);item.onclick=()=>openPhoto(s.mediaURL);box.appendChild(item)});$("addStory").onclick=()=>{go("create");setType("story")}}
+function reelHTML(r){const liked=(r.likes||[]).includes(currentUser.uid);return `<div class="reel-screen" data-reel="${r.id}"><video src="${esc(r.mediaURL)}" playsinline loop muted preload="metadata"></video><div class="reel-gradient"></div><div class="reel-big-heart">♥</div><div class="reel-details"><div class="reel-user"><img src="${esc(r.photoURL||fallbackAvatar)}"><b data-user="${r.uid}">${esc(r.name)}</b></div><p>${esc(r.text||"")}</p><p class="muted">♫ Original audio</p></div><div class="reel-actions"><div class="reel-action"><button class="reel-like ${liked?"liked":""}" data-reellike="${r.id}">${liked?"♥":"♡"}</button><small>${(r.likes||[]).length}</small></div><div class="reel-action"><button data-reelcomment="${r.id}">▢</button><small>Comment</small></div><div class="reel-action"><button data-reelshare="${r.id}">↗</button><small>Share</small></div><div class="reel-action"><button disabled>▶</button><small>${Number(r.views||0).toLocaleString()} views</small></div></div></div>`}
+function renderReels(){if(reelObserver)reelObserver.disconnect();$("allReels").innerHTML=reelCache.map(reelHTML).join("")||'<div class="empty">No Reels yet. Tap + to upload 🎬</div>';$("allReels").querySelectorAll(".reel-screen").forEach(screen=>{let lastTap=0;screen.addEventListener("touchend",e=>{if(e.target.closest("button"))return;const now=Date.now();if(now-lastTap<280){e.preventDefault();doubleLike(screen)}lastTap=now},{passive:false});screen.addEventListener("dblclick",e=>{if(!e.target.closest("button"))doubleLike(screen)});screen.querySelector("video").onclick=e=>{const v=e.currentTarget;v.paused?v.play().catch(()=>{}):v.pause()}});reelObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{const v=entry.target.querySelector("video");if(entry.isIntersecting&&entry.intersectionRatio>.7){$("allReels").querySelectorAll("video").forEach(x=>{if(x!==v)x.pause()});v.play().catch(()=>{});const id=entry.target.dataset.reel;if(!viewed.has(id)){viewed.add(id);incrementView(id)}}else v.pause()})},{threshold:[0,.7,1]});$("allReels").querySelectorAll(".reel-screen").forEach(x=>reelObserver.observe(x))}
+async function incrementView(id){try{await updateDoc(doc(db,"reels",id),{views:increment(1)})}catch{}}
+async function doubleLike(screen){const btn=screen.querySelector(".reel-like");if(!btn.classList.contains("liked"))await likeReel(btn.dataset.reellike);const h=screen.querySelector(".reel-big-heart");h.classList.remove("animate");void h.offsetWidth;h.classList.add("animate")}
+async function likeReel(id){const r=reelCache.find(x=>x.id===id);if(!r)return;const likes=r.likes||[];try{await updateDoc(doc(db,"reels",id),{likes:likes.includes(currentUser.uid)?arrayRemove(currentUser.uid):arrayUnion(currentUser.uid)})}catch(e){toast(errText(e))}}
+$("allReels").addEventListener("click",e=>{const u=e.target.closest("[data-user]");if(u)return openUser(u.dataset.user);const l=e.target.closest("[data-reellike]");if(l)return likeReel(l.dataset.reellike);const c=e.target.closest("[data-reelcomment]");if(c)return openComments(c.dataset.reelcomment,"reels");const s=e.target.closest("[data-reelshare]");if(s)return openShare(s.dataset.reelshare)});
+let commentTarget=null,commentCollection="";
+function openComments(id,type){commentTarget=id;commentCollection=type;$("commentModal").classList.add("show");if(commentUnsub)commentUnsub();const q=query(collection(db,type,id,"comments"),orderBy("createdAt","asc"));commentUnsub=onSnapshot(q,s=>{$("commentList").innerHTML=s.docs.map(d=>{const c=d.data();return `<div class="comment-row"><img src="${esc(c.photoURL||fallbackAvatar)}"><div class="comment-body"><b>${esc(c.name)}</b> ${esc(c.text)}</div></div>`}).join("")||'<div class="empty">No comments yet 💜</div>'},e=>toast(errText(e)))}
+$("sendComment").onclick=async()=>{const text=$("commentInput").value.trim();if(!text||!commentTarget)return;try{await addDoc(collection(db,commentCollection,commentTarget,"comments"),{uid:currentUser.uid,name:userName(myProfile),photoURL:userAvatar(myProfile),text,createdAt:serverTimestamp()});$("commentInput").value=""}catch(e){toast(errText(e))}};
+$("commentInput").onkeydown=e=>{if(e.key==="Enter")$("sendComment").click()};
+function openShare(id){activeReel=id;$("shareModal").classList.add("show");renderShareFriends()}
+function renderShareFriends(){const q=$("shareSearch").value.toLowerCase(),arr=userCache.filter(u=>u.id!==currentUser.uid&&(u.name||"").toLowerCase().includes(q));$("shareFriends").innerHTML=arr.map(u=>`<div class="share-friend" data-shareuid="${u.id}"><img src="${esc(userAvatar(u))}"><span>${esc(userName(u))}</span></div>`).join("")||'<div class="empty">No users found</div>'}
+$("shareSearch").oninput=renderShareFriends;
+$("shareFriends").onclick=async e=>{const f=e.target.closest("[data-shareuid]");if(!f)return;const u=userDoc(f.dataset.shareuid);if(!u)return;try{const cid=chatId(currentUser.uid,u.id);await setDoc(doc(db,"chats",cid),{members:[currentUser.uid,u.id],updatedAt:serverTimestamp()},{merge:true});await addDoc(collection(db,"chats",cid,"messages"),{uid:currentUser.uid,text:"🎬 Shared a VIBELY Reel: "+activeReel,createdAt:serverTimestamp()});$("shareModal").classList.remove("show");toast("Reel shared in chat")}catch(e){toast(errText(e))}};
+$("saveReel").onclick=async()=>{try{await setDoc(doc(db,"users",currentUser.uid,"savedReels",activeReel),{reelId:activeReel,createdAt:serverTimestamp()});toast("Reel saved 🔖")}catch(e){toast(errText(e))}};
+$("externalShare").onclick=async()=>{const r=reelCache.find(x=>x.id===activeReel);if(navigator.share){try{await navigator.share({title:"VIBELY Reel",text:r?.text||"Watch this reel",url:r?.mediaURL})}catch{}}else toast("Share unavailable")};
+async function openChat(u){if(typeof u==="string")u=userDoc(u);if(!u)return;activeChat=u;$("chatTitle").textContent=userName(u);go("chatWindow");if(chatUnsub)chatUnsub();const cid=chatId(currentUser.uid,u.id);try{await setDoc(doc(db,"chats",cid),{members:[currentUser.uid,u.id],updatedAt:serverTimestamp()},{merge:true});const q=query(collection(db,"chats",cid,"messages"),orderBy("createdAt","asc"),limit(100));chatUnsub=onSnapshot(q,s=>{$("chatMessages").innerHTML=s.docs.map(d=>{const m=d.data();return `<div class="bubble ${m.uid===currentUser.uid?"mine":""}">${esc(m.text)}</div>`}).join("");$("chatMessages").scrollTop=$("chatMessages").scrollHeight},e=>toast(errText(e)))}catch(e){toast(errText(e))}}
+async function sendMessage(){const text=$("messageInput").value.trim();if(!text||!activeChat)return;const cid=chatId(currentUser.uid,activeChat.id);$("messageInput").value="";try{await addDoc(collection(db,"chats",cid,"messages"),{uid:currentUser.uid,text,createdAt:serverTimestamp()});await updateDoc(doc(db,"chats",cid),{updatedAt:serverTimestamp(),lastMessage:text})}catch(e){toast(errText(e))}}
+$("sendMessage").onclick=sendMessage;$("messageInput").onkeydown=e=>{if(e.key==="Enter")sendMessage()};
+function renderChats(){if(!currentUser)return;const arr=userCache.filter(u=>(myProfile.following||[]).includes(u.id));$("chatList").innerHTML=arr.map(u=>`<div class="chatitem" data-chatuid="${u.id}"><img class="avatar" src="${esc(userAvatar(u))}"><div class="chatinfo"><b>${esc(userName(u))}</b><p>Open conversation</p></div>›</div>`).join("")||'<div class="empty">Follow people or search to start a chat.</div>'}
+$("chatList").onclick=e=>{const row=e.target.closest("[data-chatuid]");if(row)openChat(row.dataset.chatuid)};
+document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>go(b.dataset.page));
+$("quickPost").onclick=()=>{go("create");setType("image")};
+$("backChat").onclick=()=>go("chat");
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>{$(b.dataset.close).classList.remove("show");if(commentUnsub){commentUnsub();commentUnsub=null}});
+["commentModal","shareModal"].forEach(id=>{$(id).onclick=e=>{if(e.target.id===id)$(id).classList.remove("show")}});
+</script>
+</body>
+  </html>
